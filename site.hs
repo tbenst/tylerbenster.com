@@ -1,6 +1,5 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE OverloadedStrings #-}
-import Data.Monoid          (mappend)
 import Hakyll
 import Data.List            (isPrefixOf, isSuffixOf)
 import System.FilePath      (takeFileName)
@@ -96,7 +95,7 @@ main = hakyllWith config $ do
             s <- imageSize <$> M.imageMetadata i
             if s > (1024*1024)
                 then do scaleImageCompiler 1024 1024 i
-                    >>= compressJpgCompiler 80
+                    >>= compressJpgCompiler (80 :: Int)
                 else return i
 
     match (  "master.css"
@@ -145,7 +144,7 @@ imageSize m = height * width
 --------------------------------------------------------------------------------
 
 config :: Configuration
-config = Configuration
+config = defaultConfiguration
     { destinationDirectory = "_site"
     , storeDirectory       = "_cache"
     , tmpDirectory         = "_cache/tmp"

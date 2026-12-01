@@ -6,35 +6,18 @@ Edit the master branch only; GitHub Actions will build and push to Site, which i
 Once, by hand, must run `sudo certbot --nginx -d www.tylerbenster.com`
 
 ## Building
-```
-nix-build -A tylerbenster-com.components.exes.site && result/bin/site clean && result/bin/site watch
-nix-shell shell.nix --run "npx postcss --watch static/css/entry.css -o static/master.css -v"
-```
-
-### nix / local cabal
-```
-nix-shell --run 'cabal install <pkgToAdd> --dry-run'
-# for libraries
-nix-shell --run 'cabal install hakyll-images --dry-run --lib'
-```
-
-then add to *.cabal file. Nix will install/build
+Requires GHC 9.10 + cabal (`brew install ghcup && ghcup install ghc 9.10.3 --set && ghcup install cabal recommended --set`) and Node 20+.
 
 ```
-## niv / nix
-https://dev.to/rpearce/hakyll-pt-6-pure-builds-with-nix-4hb6
-```
-niv init
-niv update nixpkgs -o NixOS -r nixpkgs -b nixos-20.09
-```
-If haskell packages are marked as broken, can specify revision:
-```
-niv update nixpkgs -a rev=939e04ca726d99dfee838de841b16f3e91e5bc29
+npm install
+npm run css:watch                # Tailwind v4 -> static/master.css
+cabal run site -- watch          # http://127.0.0.1:8000
 ```
 
-### Initial setup:
-See `add npm pkgs` in github actions workflow
+Production build: `npm run css && cabal run site -- build` (output in `_site/`).
 
+Haskell deps are pinned via `index-state` in `cabal.project`; to upgrade, `cabal update`, bump the timestamp, and rebuild.
+Tailwind config lives in `static/css/entry.css` (CSS-first, v4).
 
 ## References
 https://johanatan.github.io/posts/2017-04-13-hakyll-circleci.html
@@ -62,7 +45,3 @@ feldroy-512x512-pagespeed.jpg
 ```
 optipng -o3 vaccine_infographic_2.png
 ```
-
-### future TODO (potentially)
-if the build breaks again in future, perhaps should adopt nix flakes to pin dependencies
-https://github.com/rpearce/hakyll-nix-template

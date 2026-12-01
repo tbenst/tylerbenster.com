@@ -2,45 +2,60 @@ name: "Deploy"
 on:
   pull_request:
   push:
+
+env:
+  GHC_VERSION: "9.10.3"
+  CABAL_VERSION: "3.16.1.0"
+  LANG: C.UTF-8
+
 jobs:
   benstercom:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
-    - uses: actions/checkout@v3.5.2
+    - uses: actions/checkout@v5
       with:
-        persist-credentials: false # otherwise, the token used is the GITHUB_TOKEN, instead of your personal token
-        fetch-depth: 0 # otherwise, you will failed to push refs to dest repo
-    - uses: cachix/install-nix-action@v20
-      with:
-        nix_path: nixpkgs=channel:nixos-22.11
-        github_access_token: ${{ secrets.GITHUB_TOKEN }}
-        extra_nix_config: |
-          access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
-          allow-import-from-derivation = true
-          auto-optimise-store = true
-          experimental-features = nix-command flakes
-          substituters = https://cache.nixos.org https://cache.iog.io https://cache.zw3rk.com https://hydra.iohk.io
-          trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= loony-tools:pr9m4BkM/5/eSTZlkQyRt57Jz7OMBxNSUiMC4FkcNfk=
+        fetch-depth: 0
 
-    - uses: cachix/cachix-action@v12
+    - uses: actions/setup-node@v5
       with:
-        name: tbenst
-        # If you chose signing key for write access
-        signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
-        # If you chose API tokens for write access OR if you have a private cache
-        authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-    - name: add npm pkgs
-      run: nix-shell --run "npm install tailwindcss @tailwindcss/typography && npm i -D postcss postcss-cli postcss-import autoprefixer postcss-100vh-fix @fullhuman/postcss-purgecss"
-    - name: preprocess css
-      run: nix-shell --run "npx postcss static/css/entry.css -o static/master.css"
+        node-version: 24
+        cache: npm
+
+    - name: build css
+      run: |
+        npm ci
+        npm run css
+
+    - uses: haskell-actions/setup@v2
+      id: setup
+      with:
+        ghc-version: ${{ env.GHC_VERSION }}
+        cabal-version: ${{ env.CABAL_VERSION }}
+
+    - name: cabal update
+      run: cabal update
+
+    - uses: actions/cache@v4
+      with:
+        path: ${{ steps.setup.outputs.cabal-store }}
+        key: cabal-${{ runner.os }}-${{ env.GHC_VERSION }}-${{ hashFiles('cabal.project', '*.cabal') }}
+        restore-keys: cabal-${{ runner.os }}-${{ env.GHC_VERSION }}-
+
     - name: build hakyll site exe
-      run: nix-build -A tylerbenster-com.components.exes.site
+      run: cabal build
+
     - name: build site
-      run: ./result/bin/site build
+      run: cabal run site -- build
+
     - name: commit
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
       run: ./commit_site.sh _site
+
     - name: Push changes
-      uses: ad-m/github-push-action@master
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      uses: ad-m/github-push-action@v0.8.0
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         branch: site

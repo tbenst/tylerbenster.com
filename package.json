@@ -1,0 +1,13 @@
+{
+  "name": "tylerbenster-com",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i static/css/entry.css -o static/master.css --minify",
+    "css:watch": "tailwindcss -i static/css/entry.css -o static/master.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "tailwindcss": "^4.3.5"
+  }
+}

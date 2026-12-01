@@ -3,7 +3,7 @@ title: Seth Magaziner of Rhode Island on 3D Printing
 tags: 3d-printing, rhode-island
 date: 2013-11-01
 ---
-<a href="http://res.cloudinary.com/tylerbenster-com/image/upload/v1404107417/Seth-Magaziner_fecc95.jpg"><img class="size-full wp-image-48 aligncenter" alt="Seth Magaziner" src="http://res.cloudinary.com/tylerbenster-com/image/upload/v1404107417/Seth-Magaziner_fecc95.jpg" width="300" height="300" /></a> In a recent interview by RI Public Radio, Bonus Q+A asked Seth Magaziner, Rhode Island candidate for general treasurer, if it was realistic to think that manufacturing jobs would come back to the extent that Rhode Island once had. He responded,
+<a href="http://res.cloudinary.com/tylerbenster-com/image/upload/v1404107417/Seth-Magaziner_fecc95.jpg"><img class="wp-image-48 aligncenter" alt="Seth Magaziner" src="http://res.cloudinary.com/tylerbenster-com/image/upload/v1404107417/Seth-Magaziner_fecc95.jpg" width="300" height="300" /></a> In a recent interview by RI Public Radio, Bonus Q+A asked Seth Magaziner, Rhode Island candidate for general treasurer, if it was realistic to think that manufacturing jobs would come back to the extent that Rhode Island once had. He responded,
 <blockquote>If you go down to the Jewelry district now and see the kinds of things that are being developed, in areas like 3D printing for example, that is a manufacturing opportunity that could be an explosion for this state and across the country.</blockquote>
 <!--more-->
 
