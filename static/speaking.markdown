@@ -7,7 +7,9 @@ For speaking inquiries, please email [speaking@tylerbenster.com](mailto:speaking
 ## Headshot & Bio
 ![](/images/tyler_benster_web.jpg "Tyler Benster headshot"){class="max-w-sm"}
 
-Tyler Benster is co-founder and CEO of Tacit, which is building next-gen neurotech for soundless communication and new forms of human–computer interaction. He received his PhD in Neuroscience from Stanford, advised by Shaul Druckmann, where his research focused on noninvasive silent speech interfaces that let people dictate text without making a sound.
+Tyler Benster is co-founder and CEO of [Tacit](https://tacit.ai), which is building the world's first silent speech headphones: users simply lip sync their words, and radio sensors turn the movements of their lips, tongue and jaw into text, AI prompts or voice. Tacit has raised $93.5M from Khosla Ventures, General Catalyst, Celesta Capital, Greylock Partners, Arm, Qualcomm Ventures, Samsung Next, Amazon's Alexa Fund and others.
+
+Tyler received his PhD in Neuroscience from Stanford, advised by Shaul Druckmann, where his research focused on noninvasive silent speech interfaces that let people dictate text without making a sound.
 
 He also co-founded Asimov Ventures and has invested in over 35 frontier tech startups, with notable investments and exits including Ghost Robotics, Robot.com, Additive Orthopaedics, Riven, and Kadena. Earlier in his career, he chaired or keynoted more than twenty international 3D printing conferences. Tyler holds a B.S. in Applied Mathematics and Economics from Brown University.
 
