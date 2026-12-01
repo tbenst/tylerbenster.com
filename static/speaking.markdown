@@ -7,7 +7,9 @@ For speaking inquiries, please email [speaking@tylerbenster.com](mailto:speaking
 ## Headshot & Bio
 ![](/images/tyler_benster_web.jpg "Tyler Benster headshot"){class="max-w-sm"}
 
-Tyler is a Neuroscience PhD student at Stanford University and a General Partner at Asimov Ventures. His scientific work has been published in Cell and Scientific Reports. At Asimov Ventures, Tyler has invested in more than 25 startups across crypto, 3D printing, robotics, and frontier tech, including Kadena (billion-dollar market cap), Additive Orthopaedics (sold to Paragon28), Collider (sold to Essentium), Obsess, Fabric8labs, Ghost Robotics, Sadako, and Kiwi. As a writer and analyst, he has been featured in Bloomberg, TechCrunch, Fortune, Forbes, GigaOm, and Computer World, and has chaired or keynoted at more than twenty international conferences, including Inside 3D Printing and RoboUniverse. Tyler received a B.S. in Applied Mathematics and Economics at Brown University and grew up on Mercer Island in Washington State.
+Tyler Benster is co-founder and CEO of Tacit, which is building next-gen neurotech for soundless communication and new forms of human–computer interaction. He received his PhD in Neuroscience from Stanford, advised by Shaul Druckmann, where his research focused on noninvasive silent speech interfaces that let people dictate text without making a sound.
+
+He also co-founded Asimov Ventures and has invested in over 35 frontier tech startups, with notable investments and exits including Ghost Robotics, Robot.com, Additive Orthopaedics, Riven, and Kadena. Earlier in his career, he chaired or keynoted more than twenty international 3D printing conferences. Tyler holds a B.S. in Applied Mathematics and Economics from Brown University.
 
 ## Keynote
 - Inside 3D Printing Seoul 2017

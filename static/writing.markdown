@@ -7,6 +7,11 @@ title: Writing
 
 ## Academic
 <div class="text-base">
+1. [@Perich2026]
+1. [@Draelos2025]
+1. [@Willett2024]
+1. [@Benster2024thesis]
+1. [@Benster2024]
 1. [@Babino2023]
 1. [@Benster2022]
 1. [@Kishi2022]
